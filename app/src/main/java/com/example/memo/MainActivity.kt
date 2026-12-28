@@ -19,9 +19,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             MemoTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    AppNavigation()
-                }
+                AppNavigation()
             }
         }
     }

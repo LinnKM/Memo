@@ -10,8 +10,8 @@ import com.example.memo.core.navigation.HomePage
 import com.example.memo.core.navigation.SettingsPage
 import com.example.memo.core.navigation.SplashPage
 import com.example.memo.core.navigation.WelcomePage
+import com.example.memo.feature.home_main.presentation.screen.HomeMainPage
 import com.example.memo.feature.welcome.presentation.screen.WelcomeScreen
-import com.example.memo.ui.home.HomeMainPage
 import com.example.memo.ui.settings.SettingsScreen
 
 @Composable

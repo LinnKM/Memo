@@ -23,6 +23,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import com.example.memo.R
 import com.example.memo.core.common.widget.AppButtonWidget
+import com.example.memo.core.extension.HeightBox
 import com.example.memo.feature.welcome.presentation.widget.WelcomeInfoList
 import com.example.memo.feature.welcome.presentation.widget.WelcomeLogoWidget
 import com.example.memo.ui.theme.AppTheme
@@ -59,7 +60,7 @@ fun WelcomeScreen(
                         }
                 )
 
-                Spacer(modifier = Modifier.height(28.dp))
+                28.HeightBox()
 
                 WelcomeLogoWidget()
 

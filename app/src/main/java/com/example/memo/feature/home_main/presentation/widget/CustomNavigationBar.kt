@@ -138,7 +138,7 @@ fun CustomNavigationBar(
                         color = fabOuterRingColor.copy(
                             alpha = fabOuterRingColor.alpha * (1f - 0.5f * progress)
                         ),
-                        radius = size.minDimension / 2f + 2.dp.toPx() * progress
+                        radius = size.minDimension / 2f + 3.dp.toPx() * progress
                     )
                 }
                 .padding(5.dp)

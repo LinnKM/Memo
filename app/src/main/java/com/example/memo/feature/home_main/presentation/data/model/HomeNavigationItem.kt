@@ -23,8 +23,7 @@ enum class HomeNavigationItem(
     MAP(
         label = "Map",
         selectedIcon = R.drawable.iconsax_map_1,
-        // TODO: use the outline map drawable here. This is currently the filled one.
-        unSelectedIcon = R.drawable.iconsax_map_1
+        unSelectedIcon = R.drawable.iconsax_map
     ),
 
     GALLERY(

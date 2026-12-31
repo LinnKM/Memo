@@ -10,7 +10,7 @@ android {
     namespace = "com.example.memo"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 2
         }
     }
 
@@ -33,6 +33,7 @@ android {
         }
     }
     compileOptions {
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -42,6 +43,9 @@ android {
 }
 
 dependencies {
+    // Required desugaring library for pre-API 26 devices
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -79,4 +83,7 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     // DataStore
     implementation(libs.androidx.datastore.preferences)
+    // MapLibre
+    implementation(libs.maplibre.compose)
+    implementation(libs.maplibre.compose.material3)
 }

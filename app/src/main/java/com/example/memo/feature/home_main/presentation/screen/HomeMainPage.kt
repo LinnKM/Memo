@@ -1,5 +1,7 @@
 package com.example.memo.feature.home_main.presentation.screen
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,14 +12,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SheetValue
@@ -40,7 +39,10 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.example.memo.core.navigation.HomeTab
 import com.example.memo.core.navigation.MemoDetail
+import com.example.memo.feature.home.presentation.screen.HomePage
+import com.example.memo.feature.home_main.presentation.data.model.HomeNavigationItem
 import com.example.memo.feature.home_main.presentation.widget.CustomNavigationBar
+import com.example.memo.feature.memo_map.presentation.screen.MemoMapPage
 import kotlinx.coroutines.launch
 
 private data class NavigationTabItem(
@@ -48,19 +50,13 @@ private data class NavigationTabItem(
     val title: String
 )
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun HomeMainPage(
     modifier: Modifier = Modifier,
     onOpenSettings: () -> Unit = {}
 ) {
-    val tabs = listOf(
-        NavigationTabItem("home", "Memos"),
-        NavigationTabItem("gallery", "Gallery"),
-        NavigationTabItem("map", "Map"),
-        NavigationTabItem("calendar", "Calendar")
-    )
-
-    var selectedTab by rememberSaveable { mutableStateOf("home") }
+    var selectedTab by rememberSaveable { mutableStateOf<HomeNavigationItem>(HomeNavigationItem.HOME) }
 
     // Independent backstack for each tab
     val memoListBackStack = rememberNavBackStack(HomeTab.MemoList)
@@ -69,30 +65,28 @@ fun HomeMainPage(
     val calendarBackStack = rememberNavBackStack(HomeTab.MemoCalendar)
 
     val currentBackStack = when (selectedTab) {
-        "home" -> memoListBackStack
-        "gallery" -> galleryBackStack
-        "map" -> mapBackStack
-        "calendar" -> calendarBackStack
-        else -> memoListBackStack
+        HomeNavigationItem.HOME -> memoListBackStack
+        HomeNavigationItem.GALLERY -> galleryBackStack
+        HomeNavigationItem.MAP -> mapBackStack
+        HomeNavigationItem.CALENDAR -> calendarBackStack
     }
 
     Scaffold(
-       modifier = modifier,
+        modifier = modifier.fillMaxSize(),
         bottomBar = {
-            CustomNavigationBar()
+            CustomNavigationBar(
+                onClick = { selectedTab = it },
+                selectedTab = selectedTab,
+            )
         }
     ) { innerPadding ->
+        innerPadding
         NavDisplay(
-            modifier = Modifier.padding(innerPadding),
+//            modifier = Modifier.padding(innerPadding),
             backStack = currentBackStack,
             entryProvider = entryProvider {
                 entry<HomeTab.MemoList> {
-                    MemoListScreen(
-                        onOpenDetail = { memoId ->
-                            memoListBackStack.add(MemoDetail(memoId))
-                        },
-                        onOpenSettings = onOpenSettings
-                    )
+                    HomePage()
                 }
 
                 entry<MemoDetail> { detail ->
@@ -112,7 +106,7 @@ fun HomeMainPage(
                 }
 
                 entry<HomeTab.MemoMap> {
-                    SimpleTabScreen(title = "Memo Map Screen")
+                    MemoMapPage()
                 }
 
                 entry<HomeTab.MemoCalendar> {

@@ -3,18 +3,9 @@ package com.example.memo.feature.home.presentation.widget
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -23,16 +14,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
-import com.example.memo.R
 import com.example.memo.core.extension.HeightBox
-import com.example.memo.core.extension.WidthBox
 import com.example.memo.core.extension.bounceClick
 import com.example.memo.core.extension.softShadow
 import com.example.memo.feature.memo.data.model.MemoModel
@@ -87,7 +75,7 @@ private val cardShape = RoundedCornerShape(18.dp)
 private val imageShape = RoundedCornerShape(10.dp)
 
 @Composable
-fun TodayMemoItem(
+fun MemoCarouselCard(
     memo: MemoModel,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
@@ -119,7 +107,7 @@ fun TodayMemoItem(
                         model = memo.images.first(),
                         contentDescription = memo.title,
                         contentScale = ContentScale.Crop,
-                        modifier = Modifier.aspectRatio(2.3f)
+                        modifier = Modifier.aspectRatio(290f / 131f)
                     )
                 }
 
@@ -178,7 +166,7 @@ fun TodayMemoItem(
 private fun TodayMemoItemPreview() {
     MemoTheme {
         Box(modifier = Modifier.padding(16.dp)) {
-            TodayMemoItem(
+            MemoCarouselCard(
                 memo = MemoModel(
                     title = "Coffee Date w Ame",
                     description = "Great coffee, meaningful conversations, and lots of laughter. Sometimes the simplest moments bring the greatest joy.",

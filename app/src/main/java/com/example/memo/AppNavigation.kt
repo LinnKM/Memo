@@ -1,5 +1,7 @@
 package com.example.memo
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation3.runtime.entryProvider
@@ -14,6 +16,7 @@ import com.example.memo.feature.home_main.presentation.screen.HomeMainPage
 import com.example.memo.feature.welcome.presentation.screen.WelcomeScreen
 import com.example.memo.ui.settings.SettingsScreen
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
     val rootBackStack = rememberNavBackStack(SplashPage)

@@ -42,6 +42,7 @@ import com.example.memo.core.navigation.MemoDetail
 import com.example.memo.feature.home.presentation.screen.HomePage
 import com.example.memo.feature.home_main.presentation.data.model.HomeNavigationItem
 import com.example.memo.feature.home_main.presentation.widget.CustomNavigationBar
+import com.example.memo.feature.memo_gallery.presentation.screen.MemoGalleryPage
 import com.example.memo.feature.memo_map.presentation.screen.MemoMapPage
 import kotlinx.coroutines.launch
 
@@ -102,7 +103,7 @@ fun HomeMainPage(
                 }
 
                 entry<HomeTab.MemoGallery> {
-                    SimpleTabScreen(title = "Memo Gallery Screen")
+                    MemoGalleryPage()
                 }
 
                 entry<HomeTab.MemoMap> {

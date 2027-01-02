@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,16 +35,15 @@ fun WelcomeScreen(
     viewModel: WelcomeViewModel = hiltViewModel(),
     onNavigateToHome: () -> Unit,
 ) {
-    Surface(
-        modifier = modifier
-            .fillMaxSize()
-            .navigationBarsPadding(),
-        color = AppTheme.colors.background,
-    ) {
+    Scaffold(
+        modifier = modifier.fillMaxSize(),
+        containerColor = AppTheme.colors.background,
+    ) { paddingValues ->
         BoxWithConstraints {
             val bannerImageHeight = maxHeight * 0.35f
 
             Column(
+                modifier = Modifier.padding(paddingValues),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 AsyncImage(

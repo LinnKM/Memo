@@ -3,16 +3,19 @@ package com.example.memo.feature.memo_map.presentation.screen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,12 +29,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
+import com.example.memo.R
 import com.example.memo.feature.home.presentation.widget.MemoCarouselCard
 import com.example.memo.feature.memo.data.model.MemoModel
 import com.example.memo.feature.memo.data.model.memoDummy
 import com.example.memo.feature.memo_map.presentation.widget.MemoMapPin
+import com.example.memo.shared.presentation.widget.CircleIconButton
+import com.example.memo.ui.theme.AppTheme
+import com.example.memo.ui.theme.GochiHand
 import kotlinx.coroutines.launch
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraPosition
@@ -76,7 +85,7 @@ fun MemoMapPage(
     )
 
     val mapState = rememberMapState(
-        baseStyle = BaseStyle.Uri(mapStyleDark),
+        baseStyle = BaseStyle.Uri(mapStyleLight),
         initialCameraPosition = CameraPosition(
             center = currentCenter,
             zoom = 16.0,
@@ -109,7 +118,7 @@ fun MemoMapPage(
             MaplibreMap(
                 modifier = Modifier.fillMaxSize(),
                 state = mapState,
-                interactions = MapInteractions{
+                interactions = MapInteractions {
                     onClick { context ->
                         selectedMemoIndex = null
                         ClickResult.Consume
@@ -163,6 +172,15 @@ fun MemoMapPage(
                 },
             )
 
+            // Menu Button
+            CircleIconButton(
+                modifier = Modifier
+                    .align(alignment = Alignment.TopEnd)
+                    .padding(horizontal = 16.dp)
+                    .statusBarsPadding(),
+                icon = R.drawable.tabler_icon_menu_2
+            )
+
             // Floating Horizontal Pager appearing with fade animation when a map pin is selected
             AnimatedVisibility(
                 visible = selectedMemoIndex != null,
@@ -201,6 +219,19 @@ fun MemoMapPage(
                     }
                 }
             }
+
+            // Memo Logo
+            Text(
+                "Memo",
+                fontFamily = GochiHand,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Normal,
+                color = AppTheme.colorScheme.primary,
+                modifier = Modifier
+                    .align(alignment = Alignment.BottomStart)
+                    .padding(bottom = paddingValues.calculateBottomPadding() + 70.dp)
+                    .padding(start = 16.dp)
+            )
         }
     }
 }

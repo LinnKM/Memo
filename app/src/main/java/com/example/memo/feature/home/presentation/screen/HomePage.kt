@@ -68,12 +68,7 @@ fun HomePage(
         modifier = modifier,
         containerColor = AppTheme.colorScheme.background,
         topBar = {
-            HomeTopBar(
-                modifier = Modifier
-                    .padding(top = 16.dp)
-                    .padding(horizontal = 16.dp)
-                    .statusBarsPadding()
-            )
+            HomeTopBar(modifier = Modifier)
         }
     ) { paddingValues ->
         Column(
